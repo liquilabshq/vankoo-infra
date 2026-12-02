@@ -54,13 +54,19 @@ spec:
               value: "1"
             - name: KAFKA_LOG_DIRS
               value: "/var/lib/kafka/data/logs"
+            # Sin esto el broker arranca con -Xmx1G -Xms1G (el valor por defecto de
+            # kafka-server-start.sh), igual al límite del contenedor: cualquier memoria
+            # fuera del heap, o una herramienta de consola ejecutada dentro del pod
+            # (kafka-console-consumer levanta otra JVM), lo dejaba en OOMKilled.
+            - name: KAFKA_HEAP_OPTS
+              value: "-Xms512m -Xmx512m"
           resources:
             requests:
               cpu: 100m
-              memory: 512Mi
+              memory: 768Mi
             limits:
               cpu: 1000m
-              memory: 1Gi
+              memory: 2Gi
           readinessProbe:
             exec:
               command: ["sh", "-c", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9094"]
