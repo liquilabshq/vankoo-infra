@@ -5,7 +5,7 @@ alerta de `k8s/monitoring/vankoo/rules.yaml`. Todos los comandos suponen `kubect
 clúster (`scripts/aks/aks-up.sh` lo deja así).
 
 - **Grafana:** `kubectl -n monitoring port-forward svc/monitoring-grafana 3002:80` →
-  `http://localhost:3002` (usuario `admin`), o `https://vankoo-liquilabs.centralus.cloudapp.azure.com/grafana`
+  `http://localhost:3002` (usuario `admin`), o `https://vankoo-liquilabs.northcentralus.cloudapp.azure.com/grafana`
   una vez aplicado el `values.yaml` de este repositorio. Dashboards: «Vankoo · Visión general» y
   «Vankoo · SLO y presupuesto de error». Las alertas activas están en *Alerting → Alert rules*
   (fuente Alertmanager) y en el panel «Alertas activas de Vankoo» del dashboard de SLO.

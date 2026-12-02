@@ -193,7 +193,7 @@ mismos charts con los mismos `*-values.yaml` y aplicar `logs-traces/` a mano.
 
 Acceso:
 
-- **Grafana:** `https://vankoo-liquilabs.centralus.cloudapp.azure.com/grafana` (usuario `admin`) una
+- **Grafana:** `https://vankoo-liquilabs.northcentralus.cloudapp.azure.com/grafana` (usuario `admin`) una
   vez aplicado este `values.yaml`; antes, `kubectl -n monitoring port-forward svc/monitoring-grafana
   3002:80`. La contraseña es `GRAFANA_ADMIN_PASSWORD` del `.env` o, si no está, la del Secret
   `grafana-admin` (o `monitoring-grafana` si `aks-platform.sh` aún no se volvió a ejecutar).

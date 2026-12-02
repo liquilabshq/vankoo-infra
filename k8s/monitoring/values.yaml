@@ -74,16 +74,17 @@ alertmanager:
       limits: {memory: 128Mi}
 
 grafana:
+  # 256Mi no alcanzaba: Grafana se reiniciaba por OOMKilled al abrir el dashboard.
   resources:
-    requests: {cpu: 20m, memory: 96Mi}
-    limits: {memory: 256Mi}
+    requests: {cpu: 20m, memory: 128Mi}
+    limits: {memory: 512Mi}
   # Usuario admin con la contraseña del Secret grafana-admin, que crea
   # scripts/aks/aks-platform.sh (GRAFANA_ADMIN_PASSWORD del .env o una aleatoria).
   admin:
     existingSecret: grafana-admin
     userKey: admin-user
     passwordKey: admin-password
-  # Grafana pública en https://vankoo-liquilabs.centralus.cloudapp.azure.com/grafana,
+  # Grafana pública en https://vankoo-liquilabs.northcentralus.cloudapp.azure.com/grafana,
   # con usuario y contraseña. El Ingress no pide otro certificado: comparte el host
   # con el Ingress «vankoo» (k8s/overlays/azure/patches/ingress.yaml) y ingress-nginx
   # sirve ese host con el certificado vankoo-tls que ya emitió cert-manager.
@@ -92,12 +93,12 @@ grafana:
     ingressClassName: nginx
     annotations:
       nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
-    hosts: [vankoo-liquilabs.centralus.cloudapp.azure.com]
+    hosts: [vankoo-liquilabs.northcentralus.cloudapp.azure.com]
     path: /grafana
     pathType: Prefix
   grafana.ini:
     server:
-      domain: vankoo-liquilabs.centralus.cloudapp.azure.com
+      domain: vankoo-liquilabs.northcentralus.cloudapp.azure.com
       root_url: "%(protocol)s://%(domain)s/grafana/"
       serve_from_sub_path: true
     auth.anonymous:
